@@ -81,7 +81,9 @@ async function bootstrap() {
   app.setGlobalPrefix('api');
 
   const port = configService.get<number>('PORT') || 3001;
-  await app.listen(port, '0.0.0.0');
+  // Default 0.0.0.0 so LAN devices can reach the dev server; set HOST=127.0.0.1 in production behind Caddy
+  const host = configService.get<string>('HOST') || '0.0.0.0';
+  await app.listen(port, host);
   const protocol = httpsOptions ? 'https' : 'http';
   Logger.log(`Application running on: ${protocol}://localhost:${port}/api`, 'Bootstrap');
 }
